@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Crystal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#87CEEB,#B0E0E6,#E0FFFF);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+text-align:center;
+color:white;
+animation:fade 2s;
+}
+
+h1{
+font-size:65px;
+text-shadow:0 0 20px white;
+}
+
+h2{
+font-size:35px;
+margin-top:10px;
+}
+
+p{
+font-size:22px;
+margin-top:25px;
+line-height:1.6;
+}
+
+button{
+margin-top:40px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+color:#2196f3;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px white;
+}
+
+.balloon{
+position:absolute;
+bottom:-150px;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:float 12s linear infinite;
+}
+
+.balloon::after{
+content:'';
+position:absolute;
+left:34px;
+top:90px;
+width:2px;
+height:90px;
+background:white;
+}
+
+.b1{left:5%;background:#ff4d6d;}
+.b2{left:20%;background:#00bfff;animation-delay:2s;}
+.b3{left:40%;background:#ffd700;animation-delay:4s;}
+.b4{left:60%;background:#7cfc00;animation-delay:1s;}
+.b5{left:80%;background:#ff69b4;animation-delay:3s;}
+.b6{left:92%;background:#9370db;animation-delay:5s;}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+#wish{
+display:none;
+margin-top:30px;
+animation:fade 2s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+<div class="balloon b5"></div>
+<div class="balloon b6"></div>
+
+<div class="container">
+
+<h2>🎂 Happy Birthday 🎂</h2>
+
+<h1>Crystal 💎</h1>
+
+<p>
+May your day be filled with happiness,<br>
+love, laughter, and unforgettable memories.
+</p>
+
+<button onclick="showWish()">Open Your Surprise 🎁</button>
+
+<div id="wish">
+<h2>🎉 Wishing You Endless Joy! 🎉</h2>
+
+<p>
+May every dream you have come true.<br><br>
+
+Keep smiling,<br>
+Keep shining,<br>
+Keep being amazing.<br><br>
+
+💙 Happy Birthday Crystal! 💙
+</p>
+
+<h1>🎆🎂🎈</h1>
+
+</div>
+
+</div>
+
+<script>
+
+function showWish(){
+
+document.getElementById("wish").style.display="block";
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<200;i++){
+
+let c=document.createElement("div");
+
+c.style.position="fixed";
+c.style.width="8px";
+c.style.height="8px";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.borderRadius="50%";
+c.style.pointerEvents="none";
+
+document.body.appendChild(c);
+
+let speed=Math.random()*5+3;
+
+let pos=-10;
+
+let fall=setInterval(()=>{
+
+pos+=speed;
+
+c.style.top=pos+"px";
+
+if(pos>window.innerHeight){
+
+clearInterval(fall);
+
+c.remove();
+
+}
+
+},20);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
